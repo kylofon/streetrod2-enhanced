@@ -1,6 +1,7 @@
 // game.cpp -- the files the game needs, the data disk, saved games and starting the game.
 #include "game.h"
 
+#include "keys.h"
 #include "settings.h"
 
 #include <wx/filename.h>
@@ -56,25 +57,9 @@ wxString DefaultProgram() {
 
 bool GraphicsSupported(Graphics g) { return g == Graphics::Ega || g == Graphics::Vga; }
 
-const std::vector<wxString>& ShiftKeyNames() {
-    static const std::vector<wxString> names = [] {
-        std::vector<wxString> n;
-        for (char c = 'A'; c <= 'Z'; ++c) n.push_back(wxString(c));
-        for (char c = '0'; c <= '9'; ++c) n.push_back(wxString(c));
-        return n;
-    }();
-    return names;
-}
-
 namespace {
 
 const char* const ASPECT_ARGS[ASPECT_COUNT] = {"4:3", "16:10", "16:9", "window"};
-
-bool IsShiftKey(const wxString& name) {
-    for (const wxString& n : ShiftKeyNames())
-        if (n == name) return true;
-    return false;
-}
 
 }  // namespace
 
@@ -94,6 +79,11 @@ std::vector<wxString> GameArguments(const GameOptions& o) {
     if (o.noMouse) args.push_back("nomouse");
     if (o.demo) args.push_back("demo");
     if (o.noUemem) args.push_back("nouemem");
+    // Key bindings, also with --classic (the faithful port has them too).
+    if (!o.keys.empty()) {
+        args.push_back("--keys");
+        args.push_back(o.keys);
+    }
 
     // Enhanced. --classic turns all of it off, so nothing else is passed with it.
     if (o.classic) {
@@ -114,12 +104,6 @@ std::vector<wxString> GameArguments(const GameOptions& o) {
         args.push_back(ASPECT_ARGS[static_cast<int>(o.aspect)]);
     }
     if (o.integerScale) args.push_back("--integer-scale");
-    if (!o.gearKeys) {
-        args.push_back("--no-gear-keys");
-    } else {
-        if (o.shiftUp != "A") args.insert(args.end(), {"--key-shift-up", o.shiftUp});
-        if (o.shiftDown != "Z") args.insert(args.end(), {"--key-shift-down", o.shiftDown});
-    }
     if (!o.padExtras) args.push_back("--no-pad-extras");
     return args;
 }
@@ -156,11 +140,7 @@ GameOptions OptionsFromSettings() {
     o.haze = clamp(settings::GetInt(SETTINGS_SECTION, "Haze", o.haze), MIN_HAZE, MAX_HAZE);
     o.aspect = static_cast<Aspect>(clamp(settings::GetInt(SETTINGS_SECTION, "Aspect", 0), 0, ASPECT_COUNT - 1));
     o.integerScale = settings::GetInt(SETTINGS_SECTION, "IntegerScale", 0) != 0;
-    o.gearKeys = settings::GetInt(SETTINGS_SECTION, "GearKeys", 1) != 0;
-    const wxString up = settings::GetString(SETTINGS_SECTION, "ShiftUp", "A");
-    const wxString down = settings::GetString(SETTINGS_SECTION, "ShiftDown", "Z");
-    o.shiftUp = IsShiftKey(up) ? up : wxString("A");
-    o.shiftDown = IsShiftKey(down) ? down : wxString("Z");
+    o.keys = keys::Argument(keys::Load());
     o.padExtras = settings::GetInt(SETTINGS_SECTION, "PadExtras", 1) != 0;
     return o;
 }

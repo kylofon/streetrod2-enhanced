@@ -16,6 +16,7 @@
 #include <SDL3/SDL.h>
 
 #include "host.h"
+#include "keymap.h"
 #include "game/race_int.h"
 #include "platform/ega.h"
 #include "platform/vga.h"
@@ -123,6 +124,10 @@ static int compare;         /* SR_ENH_COMPARE: 1 = deterministic clock, >= 2 als
 void enh_init(void)
 {
     if (enh.classic) return;
+    if (enh.gear_keys) {           /* --key-shift-up / --key-shift-down: the keys of shift up / down (keymap.c) */
+        if (enh.key_shift_up != 0x1E) keymap_bind("shift_up", (u16)enh.key_shift_up);
+        if (enh.key_shift_down != 0x2C) keymap_bind("shift_down", (u16)enh.key_shift_down);
+    }
     while (enh.res_scale * enh.aa > 16 && enh.aa > 1) enh.aa--;       /* res_scale * aa <= 16 (§3.9) */
     const char *t = SDL_getenv("SR_ENH_TRACE");
     if (t && *t) {

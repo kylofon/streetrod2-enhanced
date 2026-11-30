@@ -9,7 +9,7 @@ int enh_gear_sc(int dir)
 {
     if (enh.classic) return dir > 0 ? 0x1E : 0x2C;
     if (!enh.gear_keys) return 0;
-    return dir > 0 ? enh.key_shift_up : enh.key_shift_down;
+    return dir > 0 ? 0x1E : 0x2C;       /* --key-shift-up / --key-shift-down are key bindings (enh_init) */
 }
 
 int enh_pad_button(int button, bool down)

@@ -56,15 +56,10 @@ struct GameOptions {
     int haze = 30;          // --haze: percent of the sky colour at the far end
     Aspect aspect = Aspect::A4x3;  // --aspect
     bool integerScale = false;     // --integer-scale
-    // Enhanced: the controls.
-    bool gearKeys = true;   // false: --no-gear-keys
-    wxString shiftUp = "A";    // --key-shift-up
-    wxString shiftDown = "Z";  // --key-shift-down
-    bool padExtras = true;  // false: --no-pad-extras
+    // The controls.
+    wxString keys;          // --keys: the key bindings not on their default keys (keys::Argument), empty if none
+    bool padExtras = true;  // Enhanced; false: --no-pad-extras
 };
-
-// The keys offered for shifting (names SDL knows; the engine refuses the grey keys).
-const std::vector<wxString>& ShiftKeyNames();
 
 // The arguments after the program name.
 std::vector<wxString> GameArguments(const GameOptions& options);

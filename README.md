@@ -2,7 +2,7 @@
 
 An enhanced native SDL3 port of *Street Rod 2: The Next Generation* (California Dreams, 1991), built on the
 faithful [SDL3 port](https://github.com/kylofon/street-rod-2-sdl3): high-resolution races with smooth motion,
-longer draw distance and haze, wide aspect ratios, gamepad support and a launcher. `--classic` plays exactly as the
+longer draw distance and haze, wide aspect ratios, gamepad support, key bindings and a launcher. `--classic` plays exactly as the
 faithful port. The original game files are not included.
 
 Download: see Releases. Usage: [dist/README.md](dist/README.md).

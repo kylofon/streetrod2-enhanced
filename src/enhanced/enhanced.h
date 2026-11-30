@@ -30,7 +30,8 @@ typedef struct {
                              * shape of the picture area; presentation only, the game's 320x200 coordinates stay (S2.10) */
     bool integer_scale;     /* --integer-scale: the picture is a whole multiple of its logical size (black bars), off by default */
     bool gear_keys;         /* --no-gear-keys turns the A / Z shift keys off (default on; the original release has them) */
-    int key_shift_up, key_shift_down;   /* XT make codes of the shift keys: --key-shift-up / --key-shift-down NAME (A = 0x1E, Z = 0x2C) */
+    int key_shift_up, key_shift_down;   /* --key-shift-up / --key-shift-down NAME (A = 0x1E, Z = 0x2C): the keys of the key
+                                         * bindings shift_up / shift_down (keymap.c), which send the game A / Z */
     bool pad_extras;        /* --no-pad-extras: shoulder buttons shift, triggers are gas / brake, Start = Esc (default on) */
     bool track;            /* engine hook gate: the written mask is kept (a race with the overlay on) */
 } enh_options;
@@ -73,7 +74,8 @@ void enh_opp_place(int view, int rx, int ry, bool special);
 void enh_prop_fg(bool mirror);
 void enh_prop_bg(bool mirror);
 
-/* Input (S3.1). XT make code of the up (dir > 0) or down shift key during a race; 0 = none. --classic: always A / Z. */
+/* Input (S3.1). XT make code of the up (dir > 0) or down shift key during a race (A / Z, the keys the key bindings send);
+ * 0 = none (--no-gear-keys). --classic: always A / Z. */
 int enh_gear_sc(int dir);
 /* A gamepad button went down / up (host.c): shoulder buttons shift during a race. Returns the XT make code to send to the
  * game for the button (Start = Esc), or 0. */
